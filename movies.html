@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movies - Movie Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Now Showing</h1>
+  <div class="movie-list">
+    <div class="movie-card" onclick="selectMovie('Avengers: Endgame')">
+      <img src="movie1.jpg" alt="Movie 1">
+      <h3>Avengers: Endgame</h3>
+      <p>Genre: Action, Adventure</p>
+      <p>Duration: 3h 2min</p>
+    </div>
+    <div class="movie-card" onclick="selectMovie('The Lion King')">
+      <img src="movie2.jpg" alt="Movie 2">
+      <h3>The Lion King</h3>
+      <p>Genre: Animation, Adventure</p>
+      <p>Duration: 1h 58min</p>
+    </div>
+    <div class="movie-card" onclick="selectMovie('Frozen II')">
+      <img src="movie3.jpg" alt="Movie 3">
+      <h3>Frozen II</h3>
+      <p>Genre: Animation, Family</p>
+      <p>Duration: 1h 43min</p>
+    </div>
+  </div>
+
+  <script>
+    function selectMovie(movieName) {
+      localStorage.setItem('selectedMovie', movieName); // Store selected movie in localStorage
+      window.location.href = 'payment.html'; // Redirect to payment page
+    }
+  </script>
+</body>
+</html>

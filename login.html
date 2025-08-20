@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Movie Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Login</h2>
+  <form onsubmit="loginUser(event)">
+    <input type="text" placeholder="Email" required><br><br>
+    <input type="password" placeholder="Password" required><br><br>
+    <button type="submit">Login</button>
+  </form>
+
+  <script>
+    function loginUser(event) {
+      event.preventDefault(); // Prevent page reload
+      alert('Login successful! Redirecting to Movies page...');
+      window.location.href = 'movies.html'; // Redirect to movies page
+    }
+  </script>
+</body>
+</html>

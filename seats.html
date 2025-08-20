@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Movie</title>
+  <link rel="stylesheet" href="movie.css">
+</head>
+<body>
+
+<h1>Choose Your Movie</h1>
+
+<div id="seat-info">
+  <!-- Seats info will load here -->
+</div>
+
+<div class="movies">
+  <button onclick="selectMovie('Avengers')">Avengers</button>
+  <button onclick="selectMovie('Inception')">Inception</button>
+  <button onclick="selectMovie('Spider-Man')">Spider-Man</button>
+</div>
+
+<script>
+  // Load selected seats
+  const seats = JSON.parse(localStorage.getItem('selectedSeats')) || [];
+  const totalPrice = localStorage.getItem('totalPrice') || 0;
+
+  document.getElementById('seat-info').innerHTML = `
+    <h2>Selected Seats: ${seats.join(', ')}</h2>
+    <h2>Total Price: ₹${totalPrice}</h2>
+  `;
+
+  function selectMovie(movieName) {
+    alert(`You selected: ${movieName} \nSeats: ${seats.join(', ')} \nTotal Price: ₹${totalPrice}`);
+    // After movie selection, you can redirect to payment or confirmation page
+  }
+</script>
+
+</body>
+</html>

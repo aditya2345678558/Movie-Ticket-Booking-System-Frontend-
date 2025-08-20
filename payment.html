@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment - Movie Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Payment for: <span id="movieName"></span></h1>
+  
+  <h2>Select Payment Method</h2>
+  <form id="paymentForm">
+    <label>
+      <input type="radio" name="paymentMethod" value="UPI" required onclick="togglePaymentOptions()"> UPI
+    </label><br>
+    <label>
+      <input type="radio" name="paymentMethod" value="Net Banking" required onclick="togglePaymentOptions()"> Net Banking
+    </label><br><br>
+
+    <!-- UPI Payment Fields -->
+    <div id="upiFields" style="display: none;">
+      <label for="upiMethod">Choose UPI method:</label>
+      <select id="upiMethod" required>
+        <option value="PhonePe">PhonePe</option>
+        <option value="Paytm">Paytm</option>
+        <option value="Google Pay">Google Pay</option>
+      </select><br><br>
+      
+      <label for="upiId">Enter UPI ID:</label>
+      <input type="text" id="upiId" placeholder="Enter your UPI ID" required><br><br>
+    </div>
+
+    <!-- Net Banking Payment Fields -->
+    <div id="netBankingFields" style="display: none;">
+      <label for="bank">Select Bank:</label>
+      <select id="bank" required>
+        <option value="ICICI">ICICI Bank</option>
+        <option value="HDFC">HDFC Bank</option>
+        <option value="SBI">State Bank of India</option>
+        <option value="Axis">Axis Bank</option>
+        <!-- Add other bank options here -->
+      </select><br><br>
+      
+      <label for="accountNumber">Enter Account Number:</label>
+      <input type="text" id="accountNumber" placeholder="Enter your account number" required><br><br>
+      
+      <label for="ifscCode">Enter IFSC Code:</label>
+      <input type="text" id="ifscCode" placeholder="Enter your IFSC code" required><br><br>
+    </div>
+
+    <!-- Amount Field -->
+    <label for="amount">Amount: ₹</label>
+    <input type="number" id="amount" value="100" min="1" required><br><br>
+
+    <!-- Pay Now Button -->
+    <button type="submit" id="payNowButton">Pay Now</button>
+  </form>
+
+  <script>
+    // Display payment form fields based on selected payment method
+    function togglePaymentOptions() {
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      if (paymentMethod === 'UPI') {
+        document.getElementById('upiFields').style.display = 'block';
+        document.getElementById('netBankingFields').style.display = 'none';
+      } else if (paymentMethod === 'Net Banking') {
+        document.getElementById('upiFields').style.display = 'none';
+        document.getElementById('netBankingFields').style.display = 'block';
+      }
+    }
+
+    // Add submit event listener to the form
+    document.getElementById('paymentForm').addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent page reload on form submit
+
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const amount = document.getElementById('amount').value;
+      let paymentDetails = '';
+
+      // Collect payment details based on method selected
+      if (paymentMethod === 'UPI') {
+        const upiMethod = document.getElementById('upiMethod').value;
+        const upiId = document.getElementById('upiId').value;
+        paymentDetails = `Payment Method: ${upiMethod}\nUPI ID: ${upiId}\nAmount: ₹${amount}`;
+      } else if (paymentMethod === 'Net Banking') {
+        const bank = document.getElementById('bank').value;
+        const accountNumber = document.getElementById('accountNumber').value;
+        const ifscCode = document.getElementById('ifscCode').value;
+        paymentDetails = `Payment Method: Net Banking\nBank: ${bank}\nAccount Number: ${accountNumber}\nIFSC Code: ${ifscCode}\nAmount: ₹${amount}`;
+      }
+
+      // Simulate successful payment
+      alert('Payment Successful!\n' + paymentDetails);
+
+      // Redirect to success page after payment
+      window.location.href = 'success.html'; // Redirect to success page
+    });
+  </script>
+</body>
+</html>
